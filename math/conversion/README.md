@@ -97,11 +97,12 @@ graph LR
 |------|--------|------|
 | C | [base_conversion.c](./base_conversion.c) | 手动实现 |
 | Java | [BaseConversion.java](./BaseConversion.java) | 类封装 |
-| Go | [base_conversion.go](./base_conversion.go) | strconv应用 |
-| Python | [base_conversion.py](./base_conversion.py) | 内置函数 |
-| JavaScript | [base_conversion.js](./base_conversion.js) | toString/parseInt |
+| C++ | [base_conversion.cpp](./base_conversion.cpp) | 逐位乘加、除基取余 |
+| Go | [base_conversion.go](./base_conversion.go) | 从后往前存放余数 |
+| Python | [base_conversion.py](./base_conversion.py) | 整除取余、逆序输出 |
+| JavaScript | [base_conversion.js](./base_conversion.js) | BigInt 整数运算 |
 | TypeScript | [BaseConversion.ts](./BaseConversion.ts) | 类型安全 |
-| Rust | [base_conversion.rs](./base_conversion.rs) | 标准库应用 |
+| Rust | [base_conversion.rs](./base_conversion.rs) | 逐位乘加、除基取余 |
 
 ---
 
@@ -109,15 +110,15 @@ graph LR
 
 ### Python 版本
 ```python
-# 十进制转二进制
-binary = bin(156)  # '0b10011100'
+from base_conversion import convert_base
 
-# 十进制转十六进制
-hex_val = hex(156)  # '0x9c'
-
-# 任意进制转换
-decimal = int('1010', 2)  # 10
-decimal = int('FF', 16)   # 255
+# 参数依次为数字串、原进制、目标进制。输入非负整数，不带进制前缀。
+binary = convert_base('156', 10, 2)  # '10011100'
+print(convert_base(binary, 2, 10))   # 156
+print(convert_base(binary, 2, 8))    # 234
+print(convert_base(binary, 2, 16))   # 9C
+print(convert_base('234', 8, 2))     # 10011100
+print(convert_base('9C', 16, 2))     # 10011100
 ```
 
 ---

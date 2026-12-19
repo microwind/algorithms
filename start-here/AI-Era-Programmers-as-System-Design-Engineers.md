@@ -1531,6 +1531,10 @@ graph TD
 > 3. **用算法思想指导**（算法思想工程师）
 
 ### 相关链接
+- [AI时代，如何做好系统架构设计](https://github.com/microwind/design-patterns/blob/main/docs/articles/system-architecture/AI-Era-System-Architecture-Design-Guide.md)
+- [AI时代 LLM 应用架构设计](https://github.com/microwind/design-patterns/blob/main/docs/articles/ai-architecture/AI时代LLM应用架构设计.md)
+- [AI时代 Agent 系统架构设计](https://github.com/microwind/design-patterns/blob/main/docs/articles/ai-architecture/AI时代Agent系统架构设计.md)
+- [AI时代 Ontology 知识层架构设计](https://github.com/microwind/design-patterns/blob/main/docs/articles/ai-architecture/AI时代Ontology知识层架构设计.md)
 - [AI时代，人人都是AI Agent工程师](https://github.com/microwind/algorithms/blob/main/start-here/AI-Era-Programmers-as-Agent-Engineers.md)
 - [AI时代，人人都是需求描述工程师](https://github.com/microwind/algorithms/blob/main/start-here/AI-Era-Programmers-as-Requirements-Engineers.md)
 - [AI时代，人人都是系统设计工程师](https://github.com/microwind/algorithms/blob/main/start-here/AI-Era-Programmers-as-System-Design-Engineers.md)

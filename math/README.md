@@ -1,5 +1,56 @@
 # 数学（Math）算法概述
 
+## 从一个可以运行的例子开始
+
+初学者可以从[基础运算](./basic/)、[乘法表](./multiplication-table/)、[进制转换](./conversion/)开始，再看[斐波那契数列](./fibonacci/)、[排列组合](./combination/)和[快速幂](./power/)。数论相关内容见[整数基础](./number-theory/)、[最大公约数](./gcd/)、[质数](./prime/)和[因数分解](./factor/)。
+
+每个主题都有算法步骤、复杂度分析和练习。选择熟悉的语言运行示例，点击主题查看推导。各版本仅依赖相应语言的标准库。
+
+| 主题与讲解 | JS | TS | C | C++ | Go | Python | Rust |
+|---|---|---|---|---|---|---|---|
+| [秦九韶算法](./polynomial/) | [JS](./polynomial/horner.js) | [TS](./polynomial/Horner.ts) | [C](./polynomial/horner.c) | [C++](./polynomial/horner.cpp) | [Go](./polynomial/horner.go) | [Python](./polynomial/horner.py) | [Rust](./polynomial/horner.rs) |
+| [矩阵乘法](./linear-algebra/) | [JS](./linear-algebra/matrix_multiply.js) | [TS](./linear-algebra/MatrixMultiply.ts) | [C](./linear-algebra/matrix_multiply.c) | [C++](./linear-algebra/matrix_multiply.cpp) | [Go](./linear-algebra/matrix_multiply.go) | [Python](./linear-algebra/matrix_multiply.py) | [Rust](./linear-algebra/matrix_multiply.rs) |
+| [余弦相似度](./linear-algebra/) | [JS](./linear-algebra/cosine.js) | [TS](./linear-algebra/Cosine.ts) | [C](./linear-algebra/cosine.c) | [C++](./linear-algebra/cosine.cpp) | [Go](./linear-algebra/cosine.go) | [Python](./linear-algebra/cosine.py) | [Rust](./linear-algebra/cosine.rs) |
+| [用 Welford 算法在线计算方差](./statistics/) | [JS](./statistics/variance.js) | [TS](./statistics/Variance.ts) | [C](./statistics/variance.c) | [C++](./statistics/variance.cpp) | [Go](./statistics/variance.go) | [Python](./statistics/variance.py) | [Rust](./statistics/variance.rs) |
+| [复合梯形法与辛普森法](./numerical-integration/) | [JS](./numerical-integration/integration.js) | [TS](./numerical-integration/Integration.ts) | [C](./numerical-integration/integration.c) | [C++](./numerical-integration/integration.cpp) | [Go](./numerical-integration/integration.go) | [Python](./numerical-integration/integration.py) | [Rust](./numerical-integration/integration.rs) |
+| [用单调链算法求二维凸包](./geometry/) | [JS](./geometry/convex_hull.js) | [TS](./geometry/ConvexHull.ts) | [C](./geometry/convex_hull.c) | [C++](./geometry/convex_hull.cpp) | [Go](./geometry/convex_hull.go) | [Python](./geometry/convex_hull.py) | [Rust](./geometry/convex_hull.rs) |
+| [高斯消元与回代](./linear-algebra/gaussian.md) | [JS](./linear-algebra/gaussian.js) | [TS](./linear-algebra/Gaussian.ts) | [C](./linear-algebra/gaussian.c) | [C++](./linear-algebra/gaussian.cpp) | [Go](./linear-algebra/gaussian.go) | [Python](./linear-algebra/gaussian.py) | [Rust](./linear-algebra/gaussian.rs) |
+| [牛顿迭代求实根](./root-finding/README.md) | [JS](./root-finding/newton.js) | [TS](./root-finding/Newton.ts) | [C](./root-finding/newton.c) | [C++](./root-finding/newton.cpp) | [Go](./root-finding/newton.go) | [Python](./root-finding/newton.py) | [Rust](./root-finding/newton.rs) |
+| [最小二乘拟合直线](./statistics/least_squares.md) | [JS](./statistics/least_squares.js) | [TS](./statistics/LeastSquares.ts) | [C](./statistics/least_squares.c) | [C++](./statistics/least_squares.cpp) | [Go](./statistics/least_squares.go) | [Python](./statistics/least_squares.py) | [Rust](./statistics/least_squares.rs) |
+| [梯度下降拟合直线](./optimization/README.md) | [JS](./optimization/gradient_descent.js) | [TS](./optimization/GradientDescent.ts) | [C](./optimization/gradient_descent.c) | [C++](./optimization/gradient_descent.cpp) | [Go](./optimization/gradient_descent.go) | [Python](./optimization/gradient_descent.py) | [Rust](./optimization/gradient_descent.rs) |
+| [蒙特卡洛估算 π](./monte-carlo/README.md) | [JS](./monte-carlo/estimate_pi.js) | [TS](./monte-carlo/EstimatePi.ts) | [C](./monte-carlo/estimate_pi.c) | [C++](./monte-carlo/estimate_pi.cpp) | [Go](./monte-carlo/estimate_pi.go) | [Python](./monte-carlo/estimate_pi.py) | [Rust](./monte-carlo/estimate_pi.rs) |
+
+**对照实验** 先用[最小二乘法](./statistics/least_squares.md)算出拟合直线，再用[梯度下降](./optimization/)重复同一任务，比较不同学习率下的结果和更新次数。
+
+### 七种语言的运行方法
+
+以秦九韶算法为例。从仓库根目录选择一组命令，预期多项式值为 15，一阶导数为 21。编译产物写到临时目录。每个源码文件都有独立的演示入口，Go 请指定单个文件运行。
+
+```sh
+# JavaScript、Python 和 Go
+node math/polynomial/horner.js
+python3 math/polynomial/horner.py
+go run math/polynomial/horner.go
+
+# 以下编译命令共用一个临时目录
+out=$(mktemp -d)
+
+# TypeScript
+tsc --strict --target es2020 --module commonjs --outDir "$out" math/polynomial/Horner.ts
+node "$out/Horner.js"
+
+# C、C++ 和 Rust
+cc -std=c11 math/polynomial/horner.c -lm -o "$out/horner_c" && "$out/horner_c"
+c++ -std=c++17 math/polynomial/horner.cpp -o "$out/horner_cpp" && "$out/horner_cpp"
+rustc --edition 2021 math/polynomial/horner.rs -o "$out/horner_rs" && "$out/horner_rs"
+```
+
+### 在源码中查看测试
+
+上表每个示例的测试函数都写在同一份源码里，位于演示入口之前。直接运行单个文件时，程序先检查结果，通过后打印演示数据。测试失败会报错并退出。Python 和 JavaScript 在被其他程序导入时不会自动运行测试。
+
+可以从秦九韶算法开始，把测试中的预期导数 21 临时改成 20，观察程序如何报告错误，再改回 21。数值迭代的例子使用误差容限，梯度下降的测试会把结果与最小二乘解析解对照。
+
 ## 1. 什么是数学算法？
 数学算法是解决数值计算、数论问题、代数运算、几何计算等数学问题的算法集合。数学算法是计算机科学的基础，在密码学、图形学、机器学习、工程计算等领域有核心应用。
 
@@ -13,7 +64,7 @@
 │   └── 模运算          → 同余方程、逆元
 │
 ├── 代数算法
-│   ├── 矩阵运算        → 加减乘除、行列式
+│   ├── 矩阵运算        → 矩阵乘法、行列式
 │   ├── 线性方程组      → 高斯消元
 │   ├── 多项式运算      → 求值、插值
 │   └── 快速幂          → 模幂运算
@@ -30,7 +81,7 @@
 │
 └── 几何算法
     ├── 点线面计算      → 距离、交点
-    ├── 凸包算法        → Graham扫描
+    ├── 凸包算法        → Andrew 单调链
     └── 最近点对        → 分治算法
 ```
 

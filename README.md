@@ -37,6 +37,7 @@ AI可以替代人工编码，但难以替代人的认知与思考，学习算法
 - **[推荐语言](./start-here/recommand-learning-languages.md)** - 选择合适的入门语言
 - **[常见问题](./start-here/faq.md)** - 初学者常见问题解答
 
+
 >**快速开始**：完全新手建议按顺序阅读，有编程基础可直接看算法思想部分。
 
 # 算法概览
@@ -235,14 +236,18 @@ AI可以替代人工编码，但难以替代人的认知与思考，学习算法
 - [推荐学习的编程语言](./start-here/recommand-learning-languages.md)
 - [不同编程语言有哪些差异？如何选择入门语言？](https://www.toutiao.com/article/7122744261904450063)
 - [如何学好编程？一文彻底搞懂](https://zhuanlan.zhihu.com/p/582174773)
+- [算法学习进阶表 · 从初级到高级](./start-here/algorithm-roadmap.md)
 - [算法与数据结构经典书籍推荐](./resources/books/) - 从入门到进阶的经典书籍推荐
-
 ## AI时代程序员成长体系
 
 > AI时代，我们要从编码程序员转变成驱动AI的指挥官，告诉AI该怎么做，什么是好、什么是坏。
 
 - [《AI时代，程序员必备的算法思想指南》](https://github.com/microwind/algorithms/blob/main/start-here/AI-Era-Programmers-Need-Algorithmic-Thinking.md)
 - [《AI时代，人人都是Agent应用工程师》](https://github.com/microwind/algorithms/blob/main/start-here/AI-Era-Programmers-as-Agent-Engineers.md)
+- [《AI时代，人人都是系统设计工程师》](https://github.com/microwind/algorithms/blob/main/start-here/AI-Era-Programmers-as-System-Design-Engineers.md)
+- [《AI时代 LLM 应用架构设计》](https://github.com/microwind/design-patterns/blob/main/docs/articles/ai-architecture/AI时代LLM应用架构设计.md)
+- [《AI时代 Agent 系统架构设计》](https://github.com/microwind/design-patterns/blob/main/docs/articles/ai-architecture/AI时代Agent系统架构设计.md)
+- [《AI时代 Ontology 知识层架构设计》](https://github.com/microwind/design-patterns/blob/main/docs/articles/ai-architecture/AI时代Ontology知识层架构设计.md)
 - ai-prompt - AI编程提示词库：[https://github.com/microwind/ai-prompt](https://github.com/microwind/ai-prompt)
 - ai-skills - AI编程Skill库：[https://github.com/microwind/ai-skills](https://github.com/microwind/ai-skills)
 - algorithms - 算法思想与数据结构：[https://github.com/microwind/algorithms](https://github.com/microwind/algorithms)
